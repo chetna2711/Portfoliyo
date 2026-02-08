@@ -1,0 +1,122 @@
+/* ========================================
+   About Section Styles
+   ======================================== */
+
+.about {
+  padding: var(--spacing-3xl) var(--spacing-lg);
+  background: var(--bg-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--spacing-3xl);
+  align-items: start;
+}
+
+.about-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.about-text p {
+  font-size: var(--font-size-lg);
+  color: var(--text-light);
+  line-height: 1.9;
+  transition: color var(--transition-base);
+}
+
+.about-text p:hover {
+  color: var(--text-color);
+}
+
+/* Stats Cards */
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-lg);
+}
+
+.stat-card {
+  background: var(--bg-color);
+  padding: var(--spacing-xl);
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: all var(--transition-base);
+  border: 1px solid var(--border-color);
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(99, 102, 241, 0.15);
+  border-color: var(--primary-color);
+}
+
+.stat-card h3 {
+  font-size: 2.5rem;
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--spacing-sm);
+  font-weight: 700;
+}
+
+.stat-card p {
+  color: var(--text-light);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+}
+
+/* ========================================
+   Responsive About Section
+   ======================================== */
+
+@media (max-width: 768px) {
+  .about {
+    padding: var(--spacing-2xl) var(--spacing-lg);
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2xl);
+  }
+
+  .about-text p {
+    font-size: var(--font-size-base);
+  }
+
+  .stat-card h3 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .about {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+
+  .about-text p {
+    font-size: var(--font-size-sm);
+  }
+
+  .stat-card {
+    padding: var(--spacing-lg);
+  }
+
+  .stat-card h3 {
+    font-size: 1.75rem;
+  }
+
+  .stat-card p {
+    font-size: var(--font-size-sm);
+  }
+}
