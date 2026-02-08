@@ -203,7 +203,18 @@
 /* ========================================
    Responsive Hero Section
    ======================================== */
+@media (max-width: 1400px) {
+  .hero {
+    min-height: 48vh;
+  }
+}
 
+@media (max-width: 1200px) {
+  .hero {
+    min-height: 75vh;
+    flex-direction: column;
+  }
+}
 @media (max-width: 768px) {
   .hero {
     min-height: 50vh;

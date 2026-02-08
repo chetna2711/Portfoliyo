@@ -1,7 +1,18 @@
-import React, { useEffect, useState, useRef } from "react";
+import React from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import {
+  Pagination,
+  Keyboard,
+  A11y,
+  Autoplay,
+  Mousewheel,
+} from "swiper/modules";
+
+import "swiper/css";
+import "swiper/css/pagination";
+
 import "./Services.css";
 
-// Services section with responsive slider
 const Services = () => {
   const servicesData = [
     {
@@ -48,84 +59,6 @@ const Services = () => {
     },
   ];
 
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [itemsPerSlide, setItemsPerSlide] = useState(3);
-  const [touchStart, setTouchStart] = useState(null);
-  const [isDragging, setIsDragging] = useState(false);
-  const sliderRef = useRef(null);
-
-  useEffect(() => {
-    const update = () => {
-      const w = window.innerWidth;
-      let n = 3;
-      if (w <= 480) n = 1;
-      else if (w <= 768) n = 1;
-      else if (w <= 1200) n = 2;
-      else n = 3;
-      setItemsPerSlide(n);
-      setCurrentSlide((prev) => {
-        const total = Math.ceil(servicesData.length / n);
-        return Math.min(prev, Math.max(0, total - 1));
-      });
-    };
-
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, []);
-
-  const totalSlides = Math.ceil(servicesData.length / itemsPerSlide);
-
-  const next = () => setCurrentSlide((s) => (s + 1) % totalSlides);
-  const prev = () =>
-    setCurrentSlide((s) => (s - 1 + totalSlides) % totalSlides);
-
-  // Keyboard navigation
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === "ArrowRight") next();
-      else if (e.key === "ArrowLeft") prev();
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
-
-  // Touch/Swipe support
-  const handleTouchStart = (e) => {
-    setTouchStart(e.touches[0].clientX);
-  };
-
-  const handleTouchEnd = (e) => {
-    if (!touchStart) return;
-    const touchEnd = e.changedTouches[0].clientX;
-    const diff = touchStart - touchEnd;
-    if (Math.abs(diff) > 50) {
-      if (diff > 0) next();
-      else prev();
-    }
-    setTouchStart(null);
-  };
-
-  // Mouse drag support
-  const handleMouseDown = (e) => {
-    setIsDragging(true);
-    setTouchStart(e.clientX);
-  };
-
-  const handleMouseUp = (e) => {
-    if (!isDragging || !touchStart) return;
-    const diff = touchStart - e.clientX;
-    if (Math.abs(diff) > 50) {
-      if (diff > 0) next();
-      else prev();
-    }
-    setIsDragging(false);
-    setTouchStart(null);
-  };
-
-  const start = currentSlide * itemsPerSlide;
-  const visible = servicesData.slice(start, start + itemsPerSlide);
-
   return (
     <section id="services" className="services">
       <div className="container">
@@ -134,52 +67,41 @@ const Services = () => {
         </h2>
 
         <div className="services-slider-wrap">
-          <button
-            className="slider-btn prev-btn"
-            onClick={prev}
-            aria-label="Previous services"
-          >
-            ❮
-          </button>
-
-          <div
+          <Swiper
+            modules={[Pagination, Keyboard, A11y, Autoplay, Mousewheel]}
+            spaceBetween={24}
+            grabCursor
+            keyboard={{ enabled: true }}
+            mousewheel={{ forceToAxis: true }}
+            pagination={{
+              clickable: true,
+              el: ".slider-dots",
+              bulletClass: "dot",
+              bulletActiveClass: "active",
+            }}
+            breakpoints={{
+              0: { slidesPerView: 1 },
+              480: { slidesPerView: 1.5 },
+              768: { slidesPerView: 2.5 },
+              1200: { slidesPerView: 3 },
+              1400: { slidesPerView: 4 },
+            }}
             className="services-slider"
-            ref={sliderRef}
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-            onMouseDown={handleMouseDown}
-            onMouseUp={handleMouseUp}
-            onMouseLeave={() => setIsDragging(false)}
-            style={{ cursor: isDragging ? "grabbing" : "grab" }}
           >
-            {visible.map((service, idx) => (
-              <div className="service-card" key={service.id} data-index={idx}>
-                <div className="service-icon">{service.icon}</div>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-              </div>
+            {servicesData.map((service) => (
+              <SwiperSlide key={service.id}>
+                <article className="service-card">
+                  <div className="service-icon">{service.icon}</div>
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                </article>
+              </SwiperSlide>
             ))}
-          </div>
-
-          <button
-            className="slider-btn next-btn"
-            onClick={next}
-            aria-label="Next services"
-          >
-            ❯
-          </button>
+          </Swiper>
         </div>
 
-        <div className="slider-dots">
-          {Array.from({ length: totalSlides }).map((_, i) => (
-            <button
-              key={i}
-              className={`dot ${i === currentSlide ? "active" : ""}`}
-              onClick={() => setCurrentSlide(i)}
-              aria-label={`Go to slide ${i + 1}`}
-            />
-          ))}
-        </div>
+        {/* Pagination dots */}
+        <div className="slider-dots" />
       </div>
     </section>
   );
